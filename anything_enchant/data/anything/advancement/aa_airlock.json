@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "placed_airlock": {
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "rewards": {
+    "function": "anything:aa_airlock_clear"
+  }
+}

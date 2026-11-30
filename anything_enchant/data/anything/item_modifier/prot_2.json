@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:set_attributes",
+  "replace": false,
+  "modifiers": [
+    {
+      "id": "anything:prot_2_health",
+      "attribute": "minecraft:max_health",
+      "amount": 4.0,
+      "operation": "add_value",
+      "slot": "any"
+    }
+  ]
+}

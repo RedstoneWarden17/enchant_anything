@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "ate": {
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "rewards": {
+    "function": "anything:aa_on_consume"
+  }
+}

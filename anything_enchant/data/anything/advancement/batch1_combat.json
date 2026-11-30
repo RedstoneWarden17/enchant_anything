@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "dealt_dmg": {
+      "trigger": "minecraft:player_hurt_entity"
+    }
+  },
+  "rewards": {
+    "function": "anything:batch1_on_attack"
+  }
+}
