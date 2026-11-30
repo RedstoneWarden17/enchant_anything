@@ -8,9 +8,14 @@ execute if score @s aa_pieces matches 1 run effect give @s minecraft:dolphins_gr
 execute if score @s aa_pieces matches 2 run effect give @s minecraft:dolphins_grace 2 1 true
 execute if score @s aa_pieces matches 3 run effect give @s minecraft:dolphins_grace 2 2 true
 
-# 2. Sponges: Permanent 3-block radius water drain aura
+# Remember whether Aqua Affinity is held, including the tick after its last placeable item is used.
+tag @s remove holding_aa
+execute if items entity @s weapon.mainhand *[minecraft:enchantments~[{enchantment:"minecraft:aqua_affinity"}]] run tag @s add holding_aa
+execute if items entity @s weapon.offhand *[minecraft:enchantments~[{enchantment:"minecraft:aqua_affinity"}]] run tag @s add holding_aa
+
+# 2. Sponges: drain water in a 3-block radius while held.
 execute if items entity @s weapon.* minecraft:sponge[minecraft:enchantments~[{enchantment:"minecraft:aqua_affinity"}]] run fill ~-3 ~-3 ~-3 ~3 ~3 ~3 minecraft:air replace minecraft:water
 execute if items entity @s weapon.* minecraft:wet_sponge[minecraft:enchantments~[{enchantment:"minecraft:aqua_affinity"}]] run fill ~-3 ~-3 ~-3 ~3 ~3 ~3 minecraft:air replace minecraft:water
 
-# 3. Anything else held (non-weapon/tool/armor/rod/sponge): grants Conduit Power for 1s
+# 3. Other held Aqua Affinity items grant Conduit Power for 1s.
 execute if items entity @s weapon.* *[minecraft:enchantments~[{enchantment:"minecraft:aqua_affinity"}]] unless items entity @s weapon.* #anything:non_special_aa run effect give @s minecraft:conduit_power 2 0 true
